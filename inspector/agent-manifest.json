@@ -1,1 +1,95 @@
-{"actions":{"agentTools":["fetch_manifest","audit_network","explain_findings","run_peer_sandbox","export_report"],"bridge":"./bridge/action-bridge.html","module":"./site-actions.js","version":1},"agent_mcp":{"available":false,"front_man":"inspector_front","network":"agenttrust_inspector","protocol":"agenttrust-agent-mcp/v1","reason":"Static site; grounded capability is provided by website_* site actions, not a public MCP server."},"allowed_peers":["https://agenttrust-peer.pages.dev"],"brand":"AgentTrust Inspector","deployment":{"browser_mock":false,"direct_byok":true,"direct_mcp_requires_cors":true,"mode":"static","public_mcp_facade":false,"self_contained_runtime":true},"linking":{"exports":[{"aliases":["agenttrust_inspector","inspector_front"],"front_man":"inspector_front","network":"agenttrust_inspector","url":"agenttrust_inspector"}],"imports":[{"label":"AgentTrust Demo Peer","network":"demo_peer_network","url":"https://agenttrust-peer.pages.dev/demo_peer_network"}],"link_updates":{"mode":"browser-local"},"protocol":"agenttrust-link/v1"},"llm_router":{"base_url":"https://openrouter.ai/api/v1","byok_router":"https://openrouter.ai/api/v1","mock":false},"networks":[{"description":"Audit an open agentic website from its public files, explain failures, and sandbox peer delegation with consent.","front_man":"inspector_front","hocon":"./agenttrust_inspector.network.json","name":"agenttrust_inspector","sample_queries":["Audit https://agenttrust-peer.pages.dev/ and explain any failures.","What does the broken sample get wrong?","Run the peer sandbox against the Demo Peer.","Export the last audit as a Markdown report."],"tags":["agentified-website","conformance","audit","peer-sandbox"]}],"peer_policy":{"deny_origins":[],"mode":"closed","note":"Only the AgentTrust Demo Peer origin may be contacted, and only after visitor consent naming destination and outgoing data. API keys and sly_data never go to peers."},"theme":{"primary":"#0f766e"}}
+{
+  "actions": {
+    "agentTools": [
+      "fetch_manifest",
+      "audit_network",
+      "explain_findings",
+      "run_peer_sandbox",
+      "export_report"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1,
+    "effects": {
+      "irreversible": [
+        "export_report"
+      ]
+    }
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "inspector_front",
+    "network": "agenttrust_inspector",
+    "protocol": "agenttrust-agent-mcp/v1",
+    "reason": "Static site; grounded capability is provided by website_* site actions, not a public MCP server."
+  },
+  "allowed_peers": [
+    "https://agenttrust-peer.pages.dev"
+  ],
+  "brand": "AgentTrust Inspector",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "agenttrust_inspector",
+          "inspector_front"
+        ],
+        "front_man": "inspector_front",
+        "network": "agenttrust_inspector",
+        "url": "agenttrust_inspector"
+      }
+    ],
+    "imports": [
+      {
+        "label": "AgentTrust Demo Peer",
+        "network": "demo_peer_network",
+        "url": "https://agenttrust-peer.pages.dev/demo_peer_network"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "agenttrust-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Audit an open agentic website from its public files, explain failures, and sandbox peer delegation with consent.",
+      "front_man": "inspector_front",
+      "hocon": "./agenttrust_inspector.network.json",
+      "name": "agenttrust_inspector",
+      "sample_queries": [
+        "Audit https://agenttrust-peer.pages.dev/ and explain any failures.",
+        "What does the broken sample get wrong?",
+        "Run the peer sandbox against the Demo Peer.",
+        "Export the last audit as a Markdown report."
+      ],
+      "tags": [
+        "agentified-website",
+        "conformance",
+        "audit",
+        "peer-sandbox"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Only the AgentTrust Demo Peer origin may be contacted, and only after visitor consent naming destination and outgoing data. API keys and sly_data never go to peers."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  }
+}
