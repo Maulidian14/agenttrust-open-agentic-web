@@ -13,15 +13,9 @@
 /broken-sample/agent-manifest.json
   Access-Control-Allow-Origin: *
   Access-Control-Expose-Headers: Access-Control-Allow-Origin
-/broken-sample/*.network.json
-  Access-Control-Allow-Origin: *
-  Access-Control-Expose-Headers: Access-Control-Allow-Origin
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-/broken-sample/broken_network.network.json
-  Access-Control-Allow-Origin: *
-  Access-Control-Expose-Headers: Access-Control-Allow-Origin
