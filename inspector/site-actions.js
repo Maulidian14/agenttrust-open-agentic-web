@@ -10,6 +10,7 @@ export const KEY_PATTERNS = [
   /AIza[A-Za-z0-9_-]{20,}/,
   /ghp_[A-Za-z0-9]{20,}/,
   /"authorization"\s*:\s*"Bearer\s+[A-Za-z0-9._-]{12,}"/i,
+  /"(?:example_)?leaked_key[^"]*"\s*:\s*"[^"]+"/i,
 ];
 
 export function manifestUrlFor(target) {
