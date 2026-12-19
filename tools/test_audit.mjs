@@ -10,7 +10,7 @@ async function stubFetch(url) {
   // Map https://agenttrust-peer.pages.dev/... and .../broken-sample/... to files.
   let rel = u.pathname.replace(/^\//, "");
   if (u.hostname === "agenttrust-peer.pages.dev") rel = `demo-peer/${rel}`;
-  else if (u.hostname === "agenttrust.pages.dev") rel = `inspector/${rel}`;
+  else if (u.hostname === "agenttrust-inspector.pages.dev") rel = `inspector/${rel}`;
   else return new Response("not found", { status: 404 });
   try {
     const body = await readFile(new URL(rel, root), "utf8");
