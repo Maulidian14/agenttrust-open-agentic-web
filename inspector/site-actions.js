@@ -284,9 +284,7 @@ export function makeInspectorActions(state) {
       },
       async run({ peer_url, claim_task_id }) {
         const peerBase = peer_url || state.peerBase();
-        const outgoing = claim_task_id
-          ? `list_tasks, then claim_task ${claim_task_id} (only after your confirmation)`
-          : "list_tasks only";
+        const outgoing = `list_tasks, then claim_task ${claim_task_id || "(first open task)"} (only after your confirmation)`;
         const consent = await state.consentPeer({
           peerOrigin: new URL(peerBase).origin,
           peerUrl: peerBase,
@@ -297,6 +295,7 @@ export function makeInspectorActions(state) {
         state.onTrace(`sandbox: bridge list_tasks -> ${peerBase} (data out: ${outgoing}; API key and sly_data NOT sent)`);
         const listed = await bridgeCall(peerBase, { action: "list_tasks", arguments: {} });
         let claimed = null;
+        if (!claim_task_id) { const open = listed && listed.tasks && listed.tasks.find((x) => x.status === "open"); if (open) claim_task_id = open.id; }
         if (claim_task_id) {
           const ok = await state.confirmAction({
             action: "claim_task",
