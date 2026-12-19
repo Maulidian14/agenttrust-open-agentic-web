@@ -69,7 +69,7 @@ window.addEventListener("storage", () => renderTasks(loadTasks()));
 function getSettings() {
   return {
     router: $("router-url").value.trim() || "https://openrouter.ai/api/v1",
-    model: $("model-name").value.trim() || "google/gemma-4-31b-it:free",
+    model: $("model-name").value.trim() || "openrouter/free",
     apiKey: $("api-key").value.trim(),
   };
 }

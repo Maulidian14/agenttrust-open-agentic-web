@@ -14,7 +14,7 @@ Two static agent sites:
   `broken-sample/` that does not affect the peer's own network.
 
 Both sites are BYOK: default router `https://openrouter.ai/api/v1`, default
-model `google/gemma-4-31b-it:free` (replaceable in the UI, e.g.
+model `openrouter/free` (replaceable in the UI, e.g.
 `openrouter/free`). No API key is embedded; a visitor's key goes only to
 their configured router, never to an audit target or peer. `sly_data` is
 deny-by-default with named fields only.

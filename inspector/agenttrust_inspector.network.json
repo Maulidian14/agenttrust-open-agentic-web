@@ -5,7 +5,7 @@
     }
   },
   "llm_config": {
-    "model_name": "google/gemma-4-31b-it:free"
+    "model_name": "openrouter/free"
   },
   "max_steps": 8,
   "metadata": {
