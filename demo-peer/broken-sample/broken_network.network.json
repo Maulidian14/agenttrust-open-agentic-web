@@ -1,0 +1,1 @@
+{"metadata":{"description":"Intentionally broken network."},"tools":[{"allow":{"to_downstream":{"sly_data":true}},"function":{"description":"The only agent, with no instructions and unsafe sly_data.","parameters":{"properties":{"request":{"type":"string"}},"required":["request"],"type":"object"}},"name":"only_agent","tools":[]}]}

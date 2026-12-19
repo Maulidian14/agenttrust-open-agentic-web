@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTrust Inspector — audit open agentic websites</title>
+<meta name="description" content="AgentTrust checks an agent site's public manifest and network, explains failures, and sandboxes peer delegation with visitor consent.">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <h1>AgentTrust Inspector</h1>
+  <p>Audit any open agentic website from its public files, understand every failure in plain language, and test peer delegation in a consent-first sandbox. Deterministic checks run in your browser; the model only explains grounded findings. This companion does not replace the official conformance validator.</p>
+</header>
+<main>
+  <section aria-labelledby="audit-h">
+    <h2 id="audit-h">1. Audit a site</h2>
+    <label>Target site URL
+      <input id="target-url" type="url" placeholder="https://example.pages.dev/" autocomplete="off">
+    </label>
+    <label>Demo Peer base URL (for sandbox)
+      <input id="peer-url" type="url" value="https://agenttrust-peer.pages.dev/" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="audit-btn" type="button">Run deterministic audit</button>
+      <button id="broken-btn" type="button">Try the broken sample</button>
+      <button id="peer-btn" type="button">Audit the Demo Peer</button>
+      <button id="sandbox-btn" type="button">Run peer sandbox</button>
+      <button id="export-btn" type="button">Export report (.md)</button>
+    </div>
+    <p id="audit-status" role="status">No audit yet.</p>
+    <ul id="checklist" aria-label="Audit checklist"></ul>
+    <pre id="explanation" aria-label="Explanation"></pre>
+  </section>
+
+  <section aria-labelledby="trace-h">
+    <h2 id="trace-h">2. Delegation trace &amp; privacy</h2>
+    <h3>Trace</h3>
+    <ol id="trace"></ol>
+    <h3>Privacy / data leaving this page</h3>
+    <ul>
+      <li>Your API key is sent <strong>only</strong> to the router you configure below — never to an audit target or peer.</li>
+      <li><code>sly_data</code> fields (private context) are deny-by-default and are never forwarded to a peer.</li>
+      <li>Audit fetches only public files (<code>agent-manifest.json</code>, the network JSON) of the target you enter.</li>
+      <li>Peer contact happens only after a consent dialog naming the destination and the exact outgoing data.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="chat-h">
+    <h2 id="chat-h">3. Ask the inspector agent</h2>
+    <p>Sample: “Audit https://agenttrust-peer.pages.dev/ and explain any failures.” The agent calls the same grounded actions as the buttons above.</p>
+    <div id="chat-log" aria-live="polite"></div>
+    <form id="chat-form">
+      <label>Message
+        <textarea id="chat-input" data-agent-check="input" rows="3" placeholder="Audit a site, explain findings, or run the peer sandbox…"></textarea>
+      </label>
+      <button id="chat-send" data-agent-check="send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="settings-h">
+    <h2 id="settings-h">AI model settings (BYOK)</h2>
+    <p>Bring your own key. Nothing is embedded in this site. Default router is OpenRouter with a free model; you can replace both, e.g. model <code>openrouter/free</code>.</p>
+    <label>Router base URL
+      <input id="router-url" data-agent-check="router" type="url" value="https://openrouter.ai/api/v1">
+    </label>
+    <label>Model
+      <input id="model-name" data-agent-check="model" type="text" value="google/gemma-4-31b-it:free">
+    </label>
+    <label>API key (yours, stored only in this browser tab's session storage)
+      <input id="api-key" data-agent-check="api-key" type="password" autocomplete="off" placeholder="Paste your own key">
+    </label>
+    <button id="save-settings" type="button">Save and start</button>
+    <p id="settings-status" role="status"></p>
+  </section>
+</main>
+<footer><p>AgentTrust — open agentic web tooling. Network: <code>agenttrust_inspector</code>, front agent <code>inspector_front</code>.</p></footer>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Confirm action</h2>
+  <p id="confirm-text"></p>
+  <pre id="confirm-details"></pre>
+  <div class="row">
+    <button id="confirm-yes" type="button">Confirm</button>
+    <button id="confirm-no" type="button">No, do not run it</button>
+  </div>
+</dialog>
+<script type="module" src="./site.js"></script>
+</body>
+</html>

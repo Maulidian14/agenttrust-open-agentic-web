@@ -1,0 +1,9 @@
+.env
+.env.*
+*.key
+*api-key*
+*secret*
+node_modules/
+_upstream-agentic-web/
+__pycache__/
+.DS_Store

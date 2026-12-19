@@ -1,0 +1,1 @@
+{"brand":"Broken Sample (teaching example)","example_leaked_key_do_not_use":"sk-or-v1-EXAMPLE-NOT-A-REAL-KEY-0000","llm_router":{"base_url":"http://router.example.invalid/v1","mock":false},"networks":[{"description":"Intentionally broken.","front_man":"missing_front_agent","hocon":"./broken_network.network.json","name":"broken_network"}]}

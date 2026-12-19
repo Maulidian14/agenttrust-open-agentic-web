@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTrust Demo Peer — conformant peer site</title>
+<meta name="description" content="A small fully conformant agent site used as the AgentTrust sandbox partner: peer_front and echo_task_agent over a grounded community task board.">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <h1>AgentTrust Demo Peer</h1>
+  <p>A deliberately conformant partner site for the AgentTrust sandbox. Its agents work on a real grounded task board below; claiming or releasing a task asks you first. Demo data only, stored in your browser for this origin.</p>
+</header>
+<main>
+  <section aria-labelledby="tasks-h">
+    <h2 id="tasks-h">Community task board</h2>
+    <table>
+      <thead><tr><th>Id</th><th>Task</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="task-rows"></tbody>
+    </table>
+    <p><a href="./broken-sample/">Open the intentionally broken sample</a> (separate path; it does not affect this site's own conformance) to see what AgentTrust flags.</p>
+  </section>
+  <section aria-labelledby="trace-h">
+    <h2 id="trace-h">Delegation trace &amp; privacy</h2>
+    <ol id="trace"></ol>
+    <ul>
+      <li>Your API key goes only to your configured router, never to a peer.</li>
+      <li><code>sly_data</code> is deny-by-default with named fields only.</li>
+      <li>Peer sites may read <code>list_tasks</code> through the bridge; a claim needs confirmation on the calling page.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="chat-h">
+    <h2 id="chat-h">Ask the peer agent</h2>
+    <p>Sample: “List the tasks, then claim task-1.” Claiming asks for confirmation first.</p>
+    <div id="chat-log" aria-live="polite"></div>
+    <form id="chat-form">
+      <label>Message
+        <textarea id="chat-input" data-agent-check="input" rows="3" placeholder="List tasks, claim task-1, release task-1…"></textarea>
+      </label>
+      <button id="chat-send" data-agent-check="send" type="submit">Send</button>
+    </form>
+  </section>
+  <section aria-labelledby="settings-h">
+    <h2 id="settings-h">AI model settings (BYOK)</h2>
+    <p>Bring your own key; nothing is embedded. Default: OpenRouter free model, replaceable e.g. <code>openrouter/free</code>.</p>
+    <label>Router base URL <input id="router-url" data-agent-check="router" type="url" value="https://openrouter.ai/api/v1"></label>
+    <label>Model <input id="model-name" data-agent-check="model" type="text" value="google/gemma-4-31b-it:free"></label>
+    <label>API key (yours, session storage only) <input id="api-key" data-agent-check="api-key" type="password" autocomplete="off" placeholder="Paste your own key"></label>
+    <button id="save-settings" type="button">Save and start</button>
+    <p id="settings-status" role="status"></p>
+  </section>
+</main>
+<footer><p>Network: <code>demo_peer_network</code>, front agent <code>peer_front</code>.</p></footer>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Confirm action</h2>
+  <p id="confirm-text"></p>
+  <pre id="confirm-details"></pre>
+  <div class="row">
+    <button id="confirm-yes" type="button">Confirm</button>
+    <button id="confirm-no" type="button">No, do not run it</button>
+  </div>
+</dialog>
+<script type="module" src="./site.js"></script>
+</body>
+</html>
