@@ -1,0 +1,29 @@
+name: conformance-live
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Clone upstream checker
+        run: git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git _upstream-agentic-web
+      - name: Inspector live
+        env:
+          CONFORMANCE_OPENROUTER_API_KEY: ${{ secrets.CONFORMANCE_OPENROUTER_API_KEY }}
+        run: node _upstream-agentic-web/conformance/check_site.mjs https://agenttrust-inspector.pages.dev/ | tee inspector-live.txt
+      - name: Demo Peer live
+        if: always()
+        env:
+          CONFORMANCE_OPENROUTER_API_KEY: ${{ secrets.CONFORMANCE_OPENROUTER_API_KEY }}
+        run: node _upstream-agentic-web/conformance/check_site.mjs https://agenttrust-peer.pages.dev/ | tee peer-live.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conformance-live-logs
+          path: |
+            inspector-live.txt
+            peer-live.txt
