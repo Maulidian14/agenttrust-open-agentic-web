@@ -24,7 +24,7 @@ const peer = await auditNetwork("https://agenttrust-peer.pages.dev/", stubFetch)
 console.log("demo-peer audit:", peer.score, peer.findings.map((f) => `${f.id}=${f.status}`).join(" "));
 assert.equal(peer.ok, true, explainFindings(peer));
 
-const inspector = await auditNetwork("https://agenttrust.pages.dev/", stubFetch);
+const inspector = await auditNetwork("https://agenttrust-inspector.pages.dev/", stubFetch);
 console.log("inspector audit:", inspector.score, inspector.findings.map((f) => `${f.id}=${f.status}`).join(" "));
 assert.equal(inspector.ok, true, explainFindings(inspector));
 

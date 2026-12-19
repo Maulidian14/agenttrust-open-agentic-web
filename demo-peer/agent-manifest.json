@@ -23,7 +23,7 @@
     "reason": "Static site; grounded capability is provided by website_* site actions, not a public MCP server."
   },
   "allowed_peers": [
-    "https://agenttrust.pages.dev"
+    "https://agenttrust-inspector.pages.dev"
   ],
   "brand": "AgentTrust Demo Peer",
   "deployment": {
