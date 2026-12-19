@@ -1,0 +1,37 @@
+import { chromium } from 'playwright-core';
+
+const browser=await chromium.launch({args:['--no-sandbox']});
+const ctx=await browser.newContext({viewport:{width:1280,height:720},recordVideo:{dir:'video-raw',size:{width:1280,height:720}}});
+const page=await ctx.newPage();
+const t0=Date.now(); const log=m=>console.log(((Date.now()-t0)/1000).toFixed(1),m);
+const wait=ms=>page.waitForTimeout(ms);
+async function smoothScroll(y,ms=3000){await page.evaluate(([y,ms])=>new Promise(r=>{const s=window.scrollY,d=y-s,st=performance.now();const f=t=>{const p=Math.min(1,(t-st)/ms);window.scrollTo(0,s+d*p);p<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)}),[y,ms]);}
+await page.goto('https://agenttrust-inspector.pages.dev/',{waitUntil:'networkidle'}); log('inspector loaded');
+await wait(12000);
+await page.click('#broken-btn'); log('broken clicked');
+await page.waitForFunction(()=>document.querySelector('#audit-status').textContent.includes('6/14'),null,{timeout:30000}); log('6/14 shown');
+await wait(4000);
+await smoothScroll(700,6000); await wait(3000);
+await smoothScroll(1400,6000); await wait(3000);
+await smoothScroll(0,2500); await wait(1500);
+await page.click('#sandbox-btn'); log('sandbox clicked');
+await page.waitForSelector('#confirm-dialog[open]',{timeout:15000}); log('consent dialog');
+await wait(3500);
+await page.click('#confirm-yes'); log('consent approved');
+await page.waitForSelector('#confirm-dialog[open]',{timeout:20000}); log('claim dialog');
+await wait(3500);
+await page.click('#confirm-yes'); log('claim approved');
+await wait(5000);
+await page.evaluate(()=>document.querySelector('#trace-h').scrollIntoView({behavior:'smooth'})); await wait(6000); log('trace shown');
+await page.screenshot({path:'screenshot-2-sandbox-trace.png'});
+const peer=await ctx.newPage();
+await peer.goto('https://agenttrust-peer.pages.dev/',{waitUntil:'networkidle'}); log('peer loaded');
+await peer.waitForTimeout(8000);
+await page.bringToFront(); await wait(1000);
+await smoothScroll(0,1500);
+await page.click('#peer-btn'); log('peer audit clicked');
+await page.waitForFunction(()=>document.querySelector('#audit-status').textContent.includes('14/14'),null,{timeout:30000}); log('14/14 shown');
+await wait(5000);
+await page.evaluate(()=>document.querySelector('#settings-h').scrollIntoView({behavior:'smooth'})); await wait(7000); log('byok shown');
+log('done');
+await ctx.close(); await browser.close();
